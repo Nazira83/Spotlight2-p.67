@@ -1,0 +1,1236 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spotlight 2 (стр. 67) — First Steps to Reading: Буквы Y и O</title>
+<style>
+  :root {
+    --primary: #FF5722;
+    --secondary: #2196F3;
+    --accent: #FFC107;
+    --success: #4CAF50;
+    --danger: #F44336;
+    --purple: #9C27B0;
+    --teal: #009688;
+    --bg: #FFF8E7;
+    --card: #FFFFFF;
+    --text: #263238;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Tahoma, sans-serif; }
+
+  body {
+    background: linear-gradient(135deg, #FF9A9E 0%, #FECFEF 25%, #A1C4FD 75%, #C2E9FB 100%);
+    min-height: 100vh;
+    color: var(--text);
+    padding: 12px;
+  }
+
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    background: rgba(255, 255, 255, 0.96);
+    border-radius: 26px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.18);
+    overflow: hidden;
+    border: 4px solid #FFD54F;
+  }
+
+  header {
+    background: linear-gradient(90deg, #FF512F, #DD2476);
+    color: white;
+    padding: 18px 22px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .title-area h1 { font-size: 1.45rem; text-shadow: 2px 2px 0 rgba(0,0,0,0.2); }
+  .title-area p { font-size: 0.92rem; opacity: 0.95; margin-top: 4px; }
+
+  .hud {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+  }
+
+  .badge {
+    background: rgba(255,255,255,0.2);
+    padding: 8px 14px;
+    border-radius: 50px;
+    font-weight: 800;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    border: 2px solid rgba(255,255,255,0.4);
+  }
+
+  .star-badge { background: #FFD600; color: #3E2723; border-color: #FFF; }
+  .timer-badge { background: #00E676; color: #1B5E20; border-color: #FFF; cursor: pointer; }
+  .timer-badge.warning { background: #FF1744; color: white; animation: pulse 0.8s infinite; }
+
+  @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.07); } }
+
+  .toolbar {
+    background: #FFF3E0;
+    padding: 12px 22px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    border-bottom: 3px dashed #FFB74D;
+  }
+
+  .btn {
+    border: none;
+    padding: 10px 16px;
+    border-radius: 15px;
+    font-weight: 700;
+    font-size: 0.92rem;
+    cursor: pointer;
+    transition: all 0.18s;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    box-shadow: 0 4px 0 rgba(0,0,0,0.18);
+  }
+  .btn:active { transform: translateY(3px); box-shadow: 0 1px 0 rgba(0,0,0,0.18); }
+
+  .btn-cheat { background: #FF9800; color: white; }
+  .btn-music { background: #9C27B0; color: white; }
+  .btn-timer { background: #00BCD4; color: white; }
+  .btn-cert { background: #4CAF50; color: white; }
+
+  .progress-wrap { padding: 10px 22px 0; }
+  .progress-bar-bg {
+    background: #ECEFF1;
+    height: 16px;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 2px solid #CFD8DC;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #FFC107, #FF5722, #4CAF50);
+    transition: width 0.4s ease;
+  }
+
+  .nav-tabs {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 8px;
+    padding: 15px 22px;
+    background: #FAFAFA;
+  }
+
+  .tab-btn {
+    background: white;
+    border: 3px solid #E0E0E0;
+    border-radius: 16px;
+    padding: 10px 8px;
+    cursor: pointer;
+    text-align: center;
+    font-weight: 800;
+    font-size: 0.88rem;
+    transition: all 0.2s;
+    color: #37474F;
+  }
+  .tab-btn:hover { border-color: #FF9800; }
+  .tab-btn.active {
+    background: linear-gradient(135deg, #2196F3, #1976D2);
+    color: white;
+    border-color: #0D47A1;
+    box-shadow: 0 5px 12px rgba(33,150,243,0.35);
+  }
+  .tab-btn .tab-stars {
+    display: block;
+    font-size: 0.78rem;
+    margin-top: 3px;
+    color: #FF8F00;
+  }
+  .tab-btn.active .tab-stars { color: #FFE082; }
+
+  .stage {
+    padding: 20px;
+    min-height: 400px;
+  }
+
+  .game-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 18px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #F0F0F0;
+  }
+
+  .game-title { font-size: 1.35rem; color: #D84315; }
+  .game-desc { color: #546E7A; font-size: 0.96rem; margin-top: 3px; }
+
+  .word-card {
+    background: #FFFDE7;
+    border: 3px solid #FFD54F;
+    border-radius: 20px;
+    padding: 16px 24px;
+    font-size: 1.85rem;
+    font-weight: 900;
+    text-align: center;
+    margin: 14px auto;
+    max-width: 440px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+  }
+
+  .speak-btn {
+    background: #2196F3;
+    color: white;
+    border: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    font-size: 1.25rem;
+    cursor: pointer;
+    flex-shrink: 0;
+    box-shadow: 0 4px 0 #0D47A1;
+  }
+  .speak-btn:active { transform: translateY(3px); box-shadow: none; }
+
+  .options-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+    gap: 12px;
+    margin-top: 18px;
+  }
+
+  .opt-btn {
+    background: white;
+    border: 3px solid #90CAF9;
+    border-radius: 16px;
+    padding: 15px;
+    font-size: 1.2rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.15s;
+    color: #1565C0;
+    box-shadow: 0 4px 0 #BBDEFB;
+  }
+  .opt-btn:hover { background: #E3F2FD; }
+  .opt-btn.correct { background: #4CAF50 !important; color: white !important; border-color: #2E7D32 !important; }
+  .opt-btn.wrong { background: #F44336 !important; color: white !important; border-color: #C62828 !important; }
+
+  .baskets {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 14px;
+    margin-top: 18px;
+  }
+  .basket {
+    border-radius: 20px;
+    padding: 18px;
+    text-align: center;
+    cursor: pointer;
+    color: white;
+    font-weight: 800;
+    box-shadow: 0 6px 0 rgba(0,0,0,0.18);
+    transition: transform 0.15s;
+  }
+  .basket:active { transform: scale(0.98); }
+  .b1 { background: linear-gradient(135deg, #FF7043, #D84315); }
+  .b2 { background: linear-gradient(135deg, #26A69A, #00695C); }
+  .b3 { background: linear-gradient(135deg, #AB47BC, #6A1B9A); }
+  .b4 { background: linear-gradient(135deg, #42A5F5, #1565C0); }
+
+  .builder-zone {
+    min-height: 64px;
+    background: #E8F5E9;
+    border: 3px dashed #66BB6A;
+    border-radius: 16px;
+    padding: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    justify-content: center;
+    margin: 14px 0;
+  }
+
+  .chip-bank {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    margin: 14px 0;
+  }
+
+  .chip {
+    background: #FFCA28;
+    color: #3E2723;
+    border: 2px solid #FFA000;
+    padding: 9px 16px;
+    border-radius: 13px;
+    font-size: 1.2rem;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #FF8F00;
+  }
+  .chip.used { opacity: 0.35; pointer-events: none; }
+
+  .memory-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    max-width: 720px;
+    margin: 0 auto;
+  }
+  .mem-card {
+    height: 80px;
+    background: linear-gradient(135deg, #7E57C2, #512DA8);
+    color: white;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.05rem;
+    font-weight: 800;
+    cursor: pointer;
+    text-align: center;
+    padding: 6px;
+    box-shadow: 0 5px 0 #311B92;
+    user-select: none;
+  }
+  .mem-card.flipped { background: #FFF8E1; color: #263238; border: 3px solid #FFB300; box-shadow: none; }
+  .mem-card.matched { background: #66BB6A; color: white; border: 3px solid #2E7D32; box-shadow: none; cursor: default; }
+
+  .feedback {
+    text-align: center;
+    font-size: 1.18rem;
+    font-weight: 800;
+    min-height: 34px;
+    margin-top: 14px;
+  }
+
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.65);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+  }
+  .modal-overlay.open { display: flex; }
+
+  .modal-box {
+    background: white;
+    border-radius: 24px;
+    max-width: 780px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 22px;
+    position: relative;
+    border: 5px solid #FFB300;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+  }
+
+  .close-modal {
+    position: absolute;
+    top: 14px;
+    right: 16px;
+    background: #F44336;
+    color: white;
+    border: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    font-size: 1.15rem;
+    font-weight: bold;
+    cursor: pointer;
+  }
+
+  .cheat-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 14px;
+    font-size: 0.95rem;
+  }
+  .cheat-table th, .cheat-table td {
+    border: 2px solid #FFE082;
+    padding: 10px;
+    text-align: left;
+  }
+  .cheat-table th { background: #FF8F00; color: white; }
+  .cheat-table tr:nth-child(even) { background: #FFFDE7; }
+
+  .word-pill {
+    display: inline-block;
+    background: #E3F2FD;
+    color: #1565C0;
+    border: 1px solid #90CAF9;
+    padding: 4px 10px;
+    border-radius: 10px;
+    margin: 3px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .word-pill:active { background: #BBDEFB; }
+
+  .cert-paper {
+    background: radial-gradient(circle, #FFFDF7 60%, #FFF3CD 100%);
+    border: 10px double #D4AF37;
+    border-radius: 20px;
+    padding: 26px;
+    text-align: center;
+  }
+  .cert-paper h2 { color: #B8860B; font-size: 1.9rem; letter-spacing: 2px; }
+  .cert-input {
+    border: none;
+    border-bottom: 3px dashed #FF8F00;
+    background: transparent;
+    font-size: 1.3rem;
+    font-weight: 800;
+    text-align: center;
+    color: #1565C0;
+    padding: 4px 8px;
+    margin: 6px 4px;
+    width: 220px;
+  }
+
+  @media print {
+    body * { visibility: hidden; }
+    #certPrintable, #certPrintable * { visibility: visible; }
+    #certPrintable { position: fixed; left: 0; top: 0; width: 100%; }
+    .no-print { display: none !important; }
+  }
+
+  @media (max-width: 600px) {
+    .memory-grid { grid-template-columns: repeat(3, 1fr); }
+    .word-card { font-size: 1.45rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <div class="title-area">
+      <h1>🎈 Spotlight 2 (стр. 67) — First Steps to Reading</h1>
+      <p>Правила чтения букв <b>Y</b> [aɪ] / [ɪ] и <b>O</b> [əʊ] / [ɒ]</p>
+    </div>
+    <div class="hud">
+      <div class="badge star-badge">⭐ Звёзды: <span id="totalStars">0</span> / 300</div>
+      <div class="badge timer-badge" id="timerDisplay" onclick="toggleTimerModal()">⏱️ Без таймера</div>
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <div style="display:flex; flex-wrap:wrap; gap:8px;">
+      <button class="btn btn-cheat" onclick="openModal('cheatModal')">📖 Шпаргалка (RU)</button>
+      <button class="btn btn-music" id="musicBtn" onclick="toggleMusic()">🎵 Музыка: ВЫКЛ</button>
+      <button class="btn btn-timer" onclick="openModal('timerModal')">⏱️ Таймер</button>
+    </div>
+    <div style="display:flex; flex-wrap:wrap; gap:8px;">
+      <button class="btn btn-cert" onclick="openCertModal()">🏆 Сертификат</button>
+    </div>
+  </div>
+
+  <div class="progress-wrap">
+    <div style="display:flex; justify-content:space-between; font-size:0.85rem; font-weight:700; margin-bottom:4px;">
+      <span>Прогресс до главной награды:</span>
+      <span id="goalText">Цель: 300 звёзд</span>
+    </div>
+    <div class="progress-bar-bg">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+  </div>
+
+  <div class="nav-tabs" id="navTabs"></div>
+
+  <div class="stage" id="gameStage"></div>
+</div>
+
+<!-- Шпаргалка -->
+<div class="modal-overlay" id="cheatModal">
+  <div class="modal-box">
+    <button class="close-modal" onclick="closeModal('cheatModal')">✖</button>
+    <h2 style="color:#E65100;">📖 Шпаргалка по чтению (Spotlight 2, стр. 67)</h2>
+    <p style="margin-top:6px; color:#546E7A;">Нажми на любое английское слово, чтобы услышать произношение:</p>
+    <table class="cheat-table">
+      <thead>
+        <tr>
+          <th>Буква и звук</th>
+          <th>Правило на русском языке</th>
+          <th>Слова со страницы 67 (нажми 🔊)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><b>Y → [aɪ]</b><br>(как «ай»)</td>
+          <td>В коротких односложных словах на конце под ударением буква <b>Y</b> читается как в алфавите — <b>[aɪ]</b>.</td>
+          <td>
+            <span class="word-pill" onclick="speak('fly')">fly 🔊</span>
+            <span class="word-pill" onclick="speak('sky')">sky 🔊</span>
+            <span class="word-pill" onclick="speak('bye')">bye 🔊</span>
+            <span class="word-pill" onclick="speak('my')">my 🔊</span>
+          </td>
+        </tr>
+        <tr>
+          <td><b>Y → [ɪ]</b><br>(краткое «и»)</td>
+          <td>В конце слов из 2 и более слогов (безударное положение) буква <b>Y</b> читается как краткое <b>[ɪ]</b>.</td>
+          <td>
+            <span class="word-pill" onclick="speak('baby')">baby 🔊</span>
+            <span class="word-pill" onclick="speak('teddy')">teddy 🔊</span>
+            <span class="word-pill" onclick="speak('pretty')">pretty 🔊</span>
+            <span class="word-pill" onclick="speak('family')">family 🔊</span>
+          </td>
+        </tr>
+        <tr>
+          <td><b>O → [əʊ]</b><br>(как «оу»)</td>
+          <td>В открытом слоге (на конце немая <b>e</b> или само слово кончается на <b>o</b>, а также в слове <i>ghost</i>) читается <b>[əʊ]</b>.</td>
+          <td>
+            <span class="word-pill" onclick="speak('home')">home 🔊</span>
+            <span class="word-pill" onclick="speak('bone')">bone 🔊</span>
+            <span class="word-pill" onclick="speak('rose')">rose 🔊</span>
+            <span class="word-pill" onclick="speak('go')">go 🔊</span>
+            <span class="word-pill" onclick="speak('ghost')">ghost 🔊</span>
+            <span class="word-pill" onclick="speak('rope')">rope 🔊</span>
+            <span class="word-pill" onclick="speak('nose')">nose 🔊</span>
+            <span class="word-pill" onclick="speak('no')">no 🔊</span>
+            <span class="word-pill" onclick="speak('Tony')">Tony 🔊</span>
+          </td>
+        </tr>
+        <tr>
+          <td><b>O → [ɒ]</b><br>(краткое «о»)</td>
+          <td>В закрытом слоге (после <b>O</b> стоит согласная и нет немой <b>e</b> на конце) читается кратко — <b>[ɒ]</b>.</td>
+          <td>
+            <span class="word-pill" onclick="speak('frog')">frog 🔊</span>
+            <span class="word-pill" onclick="speak('dog')">dog 🔊</span>
+            <span class="word-pill" onclick="speak('stop')">stop 🔊</span>
+            <span class="word-pill" onclick="speak('hot')">hot 🔊</span>
+            <span class="word-pill" onclick="speak('got')">got 🔊</span>
+            <span class="word-pill" onclick="speak('on')">on 🔊</span>
+            <span class="word-pill" onclick="speak('Donna')">Donna 🔊</span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <div style="margin-top:15px; background:#E8F5E9; padding:12px; border-radius:14px;">
+      <b>Фразы со страницы 67 (нажми для озвучки):</b><br>
+      <div style="margin-top:6px; cursor:pointer;" onclick="speak('My kite. My pink kite. Fly my pink kite. I like to fly my pink kite.')">
+        🪁 <i>My kite → My pink kite → Fly my pink kite → I like to fly my pink kite.</i> 🔊
+      </div>
+      <div style="margin-top:6px; cursor:pointer;" onclick="speak('A baby. A little baby. A pretty little baby. Bye, pretty little baby.')">
+        👶 <i>A baby → A little baby → A pretty little baby → Bye, pretty little baby.</i> 🔊
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Таймер -->
+<div class="modal-overlay" id="timerModal">
+  <div class="modal-box" style="max-width:440px; text-align:center;">
+    <button class="close-modal" onclick="closeModal('timerModal')">✖</button>
+    <h2 style="color:#00838F;">⏱️ Режим таймера</h2>
+    <p style="margin:10px 0 18px; color:#546E7A;">Выбери время на тренировку:</p>
+    <div style="display:flex; flex-direction:column; gap:10px;">
+      <button class="btn" style="background:#FF5722; color:white; justify-content:center;" onclick="startTimer(180)">🚀 3 минуты (Блиц)</button>
+      <button class="btn" style="background:#2196F3; color:white; justify-content:center;" onclick="startTimer(300)">⚡ 5 минут (Стандарт)</button>
+      <button class="btn" style="background:#4CAF50; color:white; justify-content:center;" onclick="startTimer(600)">🐢 10 минут (Спокойный)</button>
+      <button class="btn" style="background:#78909C; color:white; justify-content:center;" onclick="stopTimer()">♾️ Отключить таймер</button>
+    </div>
+  </div>
+</div>
+
+<!-- Сертификат -->
+<div class="modal-overlay" id="certModal">
+  <div class="modal-box">
+    <button class="close-modal no-print" onclick="closeModal('certModal')">✖</button>
+    <div class="no-print" style="margin-bottom:14px; display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; background:#FFF8E1; padding:10px 14px; border-radius:14px;">
+      <div>
+        <label><b>Порог звёзд для открытия:</b></label>
+        <select id="starThreshold" onchange="updateStarsUI(); openCertModal();" style="padding:6px 10px; border-radius:10px; font-weight:bold; margin-left:6px;">
+          <option value="100">100 звёзд (Бронза)</option>
+          <option value="200">200 звёзд (Серебро)</option>
+          <option value="300" selected>300 звёзд (Золото — Максимум)</option>
+        </select>
+      </div>
+      <button class="btn btn-cert" id="printCertBtn" onclick="window.print()">🖨️ Печать / PDF</button>
+    </div>
+
+    <div id="certLockMsg" style="text-align:center; padding:30px 15px;">
+      <div style="font-size:3.5rem;">🔒</div>
+      <h3 style="color:#D84315; margin:10px 0;">Сертификат пока закрыт!</h3>
+      <p id="certNeedText" style="color:#546E7A; font-size:1.05rem;"></p>
+    </div>
+
+    <div id="certPrintable" class="cert-paper" style="display:none;">
+      <div style="font-size:2.6rem;">🏆🌟🎓</div>
+      <h2>СЕРТИФИКАТ</h2>
+      <p style="font-size:1.1rem; margin:12px 0;">Настоящим подтверждается, что</p>
+      <div>
+        <input type="text" class="cert-input" placeholder="Имя и Фамилия">
+      </div>
+      <p style="font-size:1.05rem; margin-top:8px;">
+        ученик(ца) <input type="text" class="cert-input" style="width:110px;" placeholder="2 «А»"> класса
+      </p>
+      <p style="font-size:1.05rem; margin:14px auto; max-width:560px; line-height:1.5;">
+        успешно прошёл(ла) интерактивный курс из 10 игр по учебнику <b>Spotlight 2 (стр. 67 «First Steps to Reading»)</b> и освоил(а) правила чтения букв <b>Y</b> и <b>O</b>!
+      </p>
+      <div style="font-size:1.45rem; font-weight:900; color:#E65100; margin:14px 0;">
+        Результат: ⭐ <span id="certStarsCount">0</span> звёзд!
+      </div>
+      <div style="display:flex; justify-content:space-around; margin-top:22px; font-weight:700; color:#5D4037; flex-wrap:wrap; gap:10px;">
+        <div>Дата: <span id="certDate"></span></div>
+        <div>Оценка: ОТЛИЧНО! 🌟</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const WORDS_Y_AI = [
+  { en: 'fly', ru: 'летать', sound: '[aɪ]', cat: 'y_ai' },
+  { en: 'sky', ru: 'небо', sound: '[aɪ]', cat: 'y_ai' },
+  { en: 'bye', ru: 'пока', sound: '[aɪ]', cat: 'y_ai' },
+  { en: 'my', ru: 'мой / моя', sound: '[aɪ]', cat: 'y_ai' }
+];
+
+const WORDS_Y_I = [
+  { en: 'baby', ru: 'малыш', sound: '[ɪ]', cat: 'y_i' },
+  { en: 'teddy', ru: 'плюшевый мишка', sound: '[ɪ]', cat: 'y_i' },
+  { en: 'pretty', ru: 'симпатичный / милый', sound: '[ɪ]', cat: 'y_i' },
+  { en: 'family', ru: 'семья', sound: '[ɪ]', cat: 'y_i' }
+];
+
+const WORDS_O_OU = [
+  { en: 'home', ru: 'дом', sound: '[əʊ]', cat: 'o_ou' },
+  { en: 'bone', ru: 'кость', sound: '[əʊ]', cat: 'o_ou' },
+  { en: 'rose', ru: 'роза', sound: '[əʊ]', cat: 'o_ou' },
+  { en: 'go', ru: 'идти', sound: '[əʊ]', cat: 'o_ou' },
+  { en: 'ghost', ru: 'привидение', sound: '[əʊ]', cat: 'o_ou' },
+  { en: 'rope', ru: 'верёвка', sound: '[əʊ]', cat: 'o_ou' },
+  { en: 'nose', ru: 'нос', sound: '[əʊ]', cat: 'o_ou' },
+  { en: 'no', ru: 'нет', sound: '[əʊ]', cat: 'o_ou' },
+  { en: 'Tony', ru: 'Тони', sound: '[əʊ]', cat: 'o_ou' }
+];
+
+const WORDS_O_O = [
+  { en: 'frog', ru: 'лягушка', sound: '[ɒ]', cat: 'o_o' },
+  { en: 'dog', ru: 'собака', sound: '[ɒ]', cat: 'o_o' },
+  { en: 'stop', ru: 'стоп / остановиться', sound: '[ɒ]', cat: 'o_o' },
+  { en: 'hot', ru: 'горячий / жаркий', sound: '[ɒ]', cat: 'o_o' },
+  { en: 'got', ru: 'получил / есть', sound: '[ɒ]', cat: 'o_o' },
+  { en: 'on', ru: 'на', sound: '[ɒ]', cat: 'o_o' },
+  { en: 'Donna', ru: 'Донна', sound: '[ɒ]', cat: 'o_o' }
+];
+
+const ALL_WORDS = [...WORDS_Y_AI, ...WORDS_Y_I, ...WORDS_O_OU, ...WORDS_O_O];
+
+const SENTENCES = [
+  { words: ['my', 'kite'], ru: 'мой воздушный змей' },
+  { words: ['my', 'pink', 'kite'], ru: 'мой розовый воздушный змей' },
+  { words: ['fly', 'my', 'pink', 'kite'], ru: 'запускать моего розового змея' },
+  { words: ['I', 'like', 'to', 'fly', 'my', 'pink', 'kite'], ru: 'Я люблю запускать своего розового воздушного змея.' },
+  { words: ['a', 'baby'], ru: 'малыш' },
+  { words: ['a', 'little', 'baby'], ru: 'маленький малыш' },
+  { words: ['a', 'pretty', 'little', 'baby'], ru: 'милый маленький малыш' },
+  { words: ['Bye,', 'pretty', 'little', 'baby'], ru: 'Пока, милый маленький малыш.' }
+];
+
+let gameStars = Array(10).fill(0);
+let currentGame = 0;
+let timerInterval = null;
+let secondsLeft = 0;
+
+let audioCtx = null;
+let musicPlaying = false;
+let musicTimer = null;
+
+function initAudio() {
+  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  if (audioCtx.state === 'suspended') audioCtx.resume();
+}
+
+function playTone(freq, duration = 0.2, type = 'sine', vol = 0.12) {
+  try {
+    initAudio();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = type;
+    osc.frequency.value = freq;
+    gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + duration);
+  } catch (e) {}
+}
+
+function sfxSuccess() {
+  playTone(523.25, 0.12, 'triangle', 0.18);
+  setTimeout(() => playTone(659.25, 0.12, 'triangle', 0.18), 100);
+  setTimeout(() => playTone(783.99, 0.25, 'triangle', 0.18), 200);
+}
+
+function sfxError() {
+  playTone(220, 0.2, 'sawtooth', 0.14);
+  setTimeout(() => playTone(180, 0.25, 'sawtooth', 0.14), 150);
+}
+
+const MELODY = [523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 880.00, 698.46];
+let noteIdx = 0;
+
+function toggleMusic() {
+  musicPlaying = !musicPlaying;
+  const btn = document.getElementById('musicBtn');
+  if (musicPlaying) {
+    initAudio();
+    btn.textContent = '🎵 Музыка: ВКЛ';
+    btn.style.background = '#4CAF50';
+    musicTimer = setInterval(() => {
+      if (musicPlaying) {
+        playTone(MELODY[noteIdx % MELODY.length], 0.35, 'sine', 0.05);
+        noteIdx++;
+      }
+    }, 450);
+  } else {
+    btn.textContent = '🎵 Музыка: ВЫКЛ';
+    btn.style.background = '#9C27B0';
+    clearInterval(musicTimer);
+  }
+}
+
+function speak(text) {
+  if ('speechSynthesis' in window) {
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'en-GB';
+    u.rate = 0.85;
+    window.speechSynthesis.speak(u);
+  }
+}
+
+function startTimer(sec) {
+  closeModal('timerModal');
+  clearInterval(timerInterval);
+  secondsLeft = sec;
+  updateTimerBadge();
+  timerInterval = setInterval(() => {
+    secondsLeft--;
+    updateTimerBadge();
+    if (secondsLeft <= 0) {
+      clearInterval(timerInterval);
+      alert('⏰ Время вышло! Посмотри свой результат в сертификате!');
+      openCertModal();
+    }
+  }, 1000);
+}
+
+function stopTimer() {
+  closeModal('timerModal');
+  clearInterval(timerInterval);
+  const el = document.getElementById('timerDisplay');
+  el.textContent = '⏱️ Без таймера';
+  el.classList.remove('warning');
+}
+
+function updateTimerBadge() {
+  const el = document.getElementById('timerDisplay');
+  const m = Math.floor(secondsLeft / 60);
+  const s = secondsLeft % 60;
+  el.textContent = `⏱️ ${m}:${s < 10 ? '0' : ''}${s}`;
+  if (secondsLeft <= 20) el.classList.add('warning');
+  else el.classList.remove('warning');
+}
+
+function toggleTimerModal() { openModal('timerModal'); }
+
+const GAMES_META = [
+  { title: '1. Корзинки буквы Y', desc: 'Распредели слова по звукам [aɪ] и [ɪ]' },
+  { title: '2. Корзинки буквы O', desc: 'Выбери звук [əʊ] или [ɒ] для буквы O' },
+  { title: '3. Аудио-детектив', desc: 'Послушай диктора и найди правильное слово' },
+  { title: '4. Переводчик', desc: 'Найди точный русский перевод слова' },
+  { title: '5. Лесенка змея (Kite)', desc: 'Собери фразы про розовый воздушный змей' },
+  { title: '6. Лесенка малыша (Baby)', desc: 'Собери стишок про милого малыша' },
+  { title: '7. Вставь букву Y или O', desc: 'Восстанови пропущенную букву в слове' },
+  { title: '8. Найди лишнее слово', desc: 'Какое слово читается по другому правилу?' },
+  { title: '9. Парочки (Мемори)', desc: 'Найди пары: английское слово и перевод' },
+  { title: '10. Супер-экзамен', desc: 'Финальная проверка всех 24 слов со стр. 67!' }
+];
+
+function addStars(gameIdx, amount) {
+  gameStars[gameIdx] = Math.min(30, gameStars[gameIdx] + amount);
+  sfxSuccess();
+  updateStarsUI();
+}
+
+function updateStarsUI() {
+  const total = gameStars.reduce((a, b) => a + b, 0);
+  document.getElementById('totalStars').textContent = total;
+  const threshold = parseInt(document.getElementById('starThreshold')?.value || 300);
+  document.getElementById('goalText').textContent = `Цель: ${threshold} звёзд`;
+  const pct = Math.min(100, Math.round((total / threshold) * 100));
+  document.getElementById('progressFill').style.width = pct + '%';
+  renderTabs();
+}
+
+function renderTabs() {
+  const nav = document.getElementById('navTabs');
+  nav.innerHTML = GAMES_META.map((g, idx) => `
+    <button class="tab-btn ${idx === currentGame ? 'active' : ''}" onclick="switchGame(${idx})">
+      ${g.title}
+      <span class="tab-stars">⭐ ${gameStars[idx]} / 30</span>
+    </button>
+  `).join('');
+}
+
+function switchGame(idx) {
+  currentGame = idx;
+  renderTabs();
+  renderCurrentGame();
+}
+
+function openModal(id) { document.getElementById(id).classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+function openCertModal() {
+  const total = gameStars.reduce((a, b) => a + b, 0);
+  const threshold = parseInt(document.getElementById('starThreshold').value);
+  document.getElementById('certStarsCount').textContent = total;
+  document.getElementById('certDate').textContent = new Date().toLocaleDateString('ru-RU');
+
+  const lock = document.getElementById('certLockMsg');
+  const paper = document.getElementById('certPrintable');
+  const printBtn = document.getElementById('printCertBtn');
+
+  if (total < threshold) {
+    lock.style.display = 'block';
+    paper.style.display = 'none';
+    printBtn.style.display = 'none';
+    document.getElementById('certNeedText').textContent =
+      `У тебя сейчас ${total} звёзд, а нужно набрать ${threshold} звёзд. Продолжай играть или выбери другой порог сверху!`;
+  } else {
+    lock.style.display = 'none';
+    paper.style.display = 'block';
+    printBtn.style.display = 'inline-flex';
+  }
+  openModal('certModal');
+}
+
+function shuffle(arr) {
+  return [...arr].sort(() => Math.random() - 0.5);
+}
+
+function setFeedback(text, ok = true) {
+  const fb = document.getElementById('fb');
+  if (fb) {
+    fb.textContent = text;
+    fb.style.color = ok ? '#2E7D32' : '#C62828';
+  }
+}
+
+let qState = {};
+
+function renderCurrentGame() {
+  const stage = document.getElementById('gameStage');
+  const meta = GAMES_META[currentGame];
+  stage.innerHTML = `
+    <div class="game-header">
+      <div>
+        <div class="game-title">${meta.title}</div>
+        <div class="game-desc">${meta.desc}</div>
+      </div>
+      <div style="font-weight:800; color:#FF8F00;">В этой игре: ⭐ ${gameStars[currentGame]} / 30</div>
+    </div>
+    <div id="gameBody"></div>
+    <div class="feedback" id="fb"></div>
+  `;
+
+  if (currentGame === 0) initSortY();
+  else if (currentGame === 1) initSortO();
+  else if (currentGame === 2) initAudioDetective();
+  else if (currentGame === 3) initTranslator();
+  else if (currentGame === 4) initSentenceBuilder(0, 4);
+  else if (currentGame === 5) initSentenceBuilder(4, 8);
+  else if (currentGame === 6) initMissingLetter();
+  else if (currentGame === 7) initOddOneOut();
+  else if (currentGame === 8) initMemory();
+  else if (currentGame === 9) initSuperExam();
+}
+
+function initSortY() {
+  const pool = shuffle([...WORDS_Y_AI, ...WORDS_Y_I]);
+  qState = { pool, idx: 0 };
+  renderSortY();
+}
+function renderSortY() {
+  const item = qState.pool[qState.idx % qState.pool.length];
+  speak(item.en);
+  document.getElementById('gameBody').innerHTML = `
+    <div class="word-card">
+      <span>${item.en}</span>
+      <button class="speak-btn" onclick="speak('${item.en}')">🔊</button>
+    </div>
+    <div class="baskets">
+      <div class="basket b1" onclick="checkSortY('y_ai')">
+        <div style="font-size:1.6rem;">[aɪ] (как «ай»)</div>
+        <div>Короткое ударное слово (fly, my...)</div>
+      </div>
+      <div class="basket b2" onclick="checkSortY('y_i')">
+        <div style="font-size:1.6rem;">[ɪ] (как «и»)</div>
+        <div>Длинное слово, 2+ слога (baby, teddy...)</div>
+      </div>
+    </div>
+  `;
+}
+function checkSortY(ans) {
+  const item = qState.pool[qState.idx % qState.pool.length];
+  if (ans === item.cat) {
+    addStars(0, 4);
+    setFeedback(`✅ Верно! ${item.en} читается со звуком ${item.sound}`, true);
+    qState.idx++;
+    setTimeout(renderSortY, 850);
+  } else {
+    sfxError();
+    setFeedback(`❌ Подумай ещё! Подсказка: ${item.en} (${item.ru})`, false);
+  }
+}
+
+function initSortO() {
+  const pool = shuffle([...WORDS_O_OU, ...WORDS_O_O]);
+  qState = { pool, idx: 0 };
+  renderSortO();
+}
+function renderSortO() {
+  const item = qState.pool[qState.idx % qState.pool.length];
+  speak(item.en);
+  document.getElementById('gameBody').innerHTML = `
+    <div class="word-card">
+      <span>${item.en}</span>
+      <button class="speak-btn" onclick="speak('${item.en}')">🔊</button>
+    </div>
+    <div class="baskets">
+      <div class="basket b3" onclick="checkSortO('o_ou')">
+        <div style="font-size:1.6rem;">[əʊ] (как «оу»)</div>
+        <div>Открытый слог / немая «e» / ghost</div>
+      </div>
+      <div class="basket b4" onclick="checkSortO('o_o')">
+        <div style="font-size:1.6rem;">[ɒ] (краткое «о»)</div>
+        <div>Закрытый слог (frog, dog, stop...)</div>
+      </div>
+    </div>
+  `;
+}
+function checkSortO(ans) {
+  const item = qState.pool[qState.idx % qState.pool.length];
+  if (ans === item.cat) {
+    addStars(1, 3);
+    setFeedback(`✅ Молодец! ${item.en} → звук ${item.sound}`, true);
+    qState.idx++;
+    setTimeout(renderSortO, 850);
+  } else {
+    sfxError();
+    setFeedback(`❌ Ошибка! Посмотри, закрыт ли слог согласной в слове "${item.en}".`, false);
+  }
+}
+
+function initAudioDetective() {
+  qState = { pool: shuffle(ALL_WORDS), idx: 0 };
+  renderAudioDetective();
+}
+function renderAudioDetective() {
+  const target = qState.pool[qState.idx % qState.pool.length];
+  const distractors = shuffle(ALL_WORDS.filter(w => w.en !== target.en)).slice(0, 3);
+  const opts = shuffle([target, ...distractors]);
+  setTimeout(() => speak(target.en), 200);
+
+  document.getElementById('gameBody').innerHTML = `
+    <div style="text-align:center; margin:15px 0;">
+      <button class="btn" style="background:#FF5722; color:white; font-size:1.2rem; padding:14px 28px; border-radius:50px;" onclick="speak('${target.en}')">
+        🔊 Послушать слово ещё раз
+      </button>
+    </div>
+    <div class="options-grid">
+      ${opts.map(o => `<button class="opt-btn" onclick="checkAudio('${o.en}', '${target.en}', this)">${o.en}</button>`).join('')}
+    </div>
+  `;
+}
+function checkAudio(chosen, target, btn) {
+  if (chosen === target) {
+    btn.classList.add('correct');
+    addStars(2, 3);
+    setFeedback(`✅ Отличный слух! Это слово "${target}"`, true);
+    qState.idx++;
+    setTimeout(renderAudioDetective, 850);
+  } else {
+    btn.classList.add('wrong');
+    sfxError();
+    setFeedback('❌ Не то слово! Нажми кнопку звука и послушай внимательно.', false);
+  }
+}
+
+function initTranslator() {
+  qState = { pool: shuffle(ALL_WORDS), idx: 0 };
+  renderTranslator();
+}
+function renderTranslator() {
+  const target = qState.pool[qState.idx % qState.pool.length];
+  const distractors = shuffle(ALL_WORDS.filter(w => w.en !== target.en)).slice(0, 3);
+  const opts = shuffle([target, ...distractors]);
+  speak(target.en);
+
+  document.getElementById('gameBody').innerHTML = `
+    <div class="word-card">
+      <span>${target.en}</span>
+      <button class="speak-btn" onclick="speak('${target.en}')">🔊</button>
+    </div>
+    <div class="options-grid">
+      ${opts.map(o => `<button class="opt-btn" onclick="checkTrans('${o.ru}', '${target.ru}', this)">${o.ru}</button>`).join('')}
+    </div>
+  `;
+}
+function checkTrans(chosen, target, btn) {
+  if (chosen === target) {
+    btn.classList.add('correct');
+    addStars(3, 3);
+    setFeedback(`✅ Правильно! Перевод: ${target}`, true);
+    qState.idx++;
+    setTimeout(renderTranslator, 850);
+  } else {
+    btn.classList.add('wrong');
+    sfxError();
+    setFeedback('❌ Неверный перевод, попробуй другой вариант!', false);
+  }
+}
+
+function initSentenceBuilder(start, end) {
+  qState = { list: SENTENCES.slice(start, end), idx: 0, built: [] };
+  renderSentenceBuilder();
+}
+function renderSentenceBuilder() {
+  const item = qState.list[qState.idx % qState.list.length];
+  qState.built = [];
+  qState.shuffled = shuffle(item.words.map((w, i) => ({ w, i })));
+
+  document.getElementById('gameBody').innerHTML = `
+    <div style="text-align:center; font-size:1.15rem; font-weight:800; color:#1565C0;">
+      Перевод: «${item.ru}»
+      <button class="speak-btn" style="width:36px;height:36px;font-size:1rem;margin-left:8px;" onclick="speak('${item.words.join(' ')}')">🔊</button>
+    </div>
+    <div class="builder-zone" id="builtZone"><span style="color:#81C784;">Нажимай на слова ниже, чтобы собрать фразу...</span></div>
+    <div class="chip-bank" id="chipBank">
+      ${qState.shuffled.map((obj, pos) => `<span class="chip" id="chip_${pos}" onclick="pickWord(${pos})">${obj.w}</span>`).join('')}
+    </div>
+    <div style="text-align:center; margin-top:14px;">
+      <button class="btn" style="background:#FF9800; color:white;" onclick="renderSentenceBuilder()">🔄 Сбросить</button>
+      <button class="btn" style="background:#4CAF50; color:white;" onclick="checkSentence()">✅ Проверить</button>
+    </div>
+  `;
+}
+function pickWord(pos) {
+  const obj = qState.shuffled[pos];
+  qState.built.push(obj.w);
+  document.getElementById(`chip_${pos}`).classList.add('used');
+  speak(obj.w);
+  document.getElementById('builtZone').innerHTML = qState.built.map(w => `<span class="chip" style="cursor:default;">${w}</span>`).join('');
+}
+function checkSentence() {
+  const item = qState.list[qState.idx % qState.list.length];
+  const userStr = qState.built.join(' ');
+  const rightStr = item.words.join(' ');
+  if (userStr === rightStr) {
+    speak(rightStr);
+    addStars(currentGame, 8);
+    setFeedback(`✅ Супер! Фраза собрана: "${rightStr}"`, true);
+    qState.idx++;
+    setTimeout(renderSentenceBuilder, 1200);
+  } else {
+    sfxError();
+    setFeedback('❌ Порядок слов пока не совпадает. Нажми «Сбросить» и попробуй снова!', false);
+  }
+}
+
+function initMissingLetter() {
+  qState = { pool: shuffle(ALL_WORDS), idx: 0 };
+  renderMissingLetter();
+}
+function renderMissingLetter() {
+  const item = qState.pool[qState.idx % qState.pool.length];
+  const isY = item.cat.startsWith('y_');
+  const targetLetter = isY ? 'y' : 'o';
+  const masked = item.en.replace(new RegExp(targetLetter, 'i'), '_');
+  speak(item.en);
+
+  document.getElementById('gameBody').innerHTML = `
+    <div style="text-align:center; color:#546E7A; font-weight:700;">Подсказка: ${item.ru}</div>
+    <div class="word-card">
+      <span style="letter-spacing:4px;">${masked}</span>
+      <button class="speak-btn" onclick="speak('${item.en}')">🔊</button>
+    </div>
+    <div class="options-grid" style="max-width:440px; margin:18px auto;">
+      <button class="opt-btn" style="font-size:1.7rem;" onclick="checkLetter('y', '${targetLetter}', '${item.en}')">Y</button>
+      <button class="opt-btn" style="font-size:1.7rem;" onclick="checkLetter('o', '${targetLetter}', '${item.en}')">O</button>
+    </div>
+  `;
+}
+function checkLetter(chosen, target, fullWord) {
+  if (chosen === target) {
+    addStars(6, 3);
+    setFeedback(`✅ Верно! Полное слово: ${fullWord}`, true);
+    qState.idx++;
+    setTimeout(renderMissingLetter, 850);
+  } else {
+    sfxError();
+    setFeedback('❌ Не та буква! Послушай слово ещё раз.', false);
+  }
+}
+
+function initOddOneOut() {
+  qState = { round: 0 };
+  renderOddOneOut();
+}
+function renderOddOneOut() {
+  const groups = [WORDS_Y_AI, WORDS_Y_I, WORDS_O_OU, WORDS_O_O];
+  const mainGrpIdx = qState.round % groups.length;
+  const otherGrpIdx = (mainGrpIdx + 1) % groups.length;
+
+  const mainWords = shuffle(groups[mainGrpIdx]).slice(0, 3);
+  const oddWord = shuffle(groups[otherGrpIdx])[0];
+  const cards = shuffle([...mainWords, oddWord]);
+
+  document.getElementById('gameBody').innerHTML = `
+    <div style="text-align:center; font-weight:700; color:#455A64;">
+      Три слова читаются по одному правилу, а одно — по другому. Нажми на ЛИШНЕЕ слово!
+    </div>
+    <div class="options-grid">
+      ${cards.map(c => `
+        <button class="opt-btn" onclick="checkOdd('${c.en}', '${oddWord.en}', '${c.sound}', this)">
+          ${c.en} <span style="font-size:0.9rem;" onclick="event.stopPropagation(); speak('${c.en}')">🔊</span>
+        </button>
+      `).join('')}
+    </div>
+  `;
+}
+function checkOdd(chosen, odd, sound, btn) {
+  if (chosen === odd) {
+    btn.classList.add('correct');
+    addStars(7, 5);
+    setFeedback(`✅ Точно! Лишнее слово "${odd}" читается со звуком ${sound}`, true);
+    qState.round++;
+    setTimeout(renderOddOneOut, 1000);
+  } else {
+    btn.classList.add('wrong');
+    sfxError();
+    setFeedback('❌ Это слово из основной группы. Ищи то, которое читается иначе!', false);
+  }
+}
+
+function initMemory() {
+  const sample = shuffle(ALL_WORDS).slice(0, 6);
+  let deck = [];
+  sample.forEach((w, idx) => {
+    deck.push({ id: idx, text: w.en, type: 'en' });
+    deck.push({ id: idx, text: w.ru, type: 'ru' });
+  });
+  qState = { deck: shuffle(deck), flipped: [], matched: [] };
+  renderMemory();
+}
+function renderMemory() {
+  document.getElementById('gameBody').innerHTML = `
+    <div class="memory-grid">
+      ${qState.deck.map((card, i) => {
+        const isMatched = qState.matched.includes(i);
+        const isFlipped = qState.flipped.includes(i) || isMatched;
+        return `<div class="mem-card ${isMatched ? 'matched' : (isFlipped ? 'flipped' : '')}" onclick="flipMem(${i})">
+          ${isFlipped ? card.text : '❓'}
+        </div>`;
+      }).join('')}
+    </div>
+    <div style="text-align:center; margin-top:14px;">
+      <button class="btn" style="background:#7E57C2; color:white;" onclick="initMemory()">🔄 Новые карточки</button>
+    </div>
+  `;
+}
+function flipMem(i) {
+  if (qState.flipped.length >= 2 || qState.flipped.includes(i) || qState.matched.includes(i)) return;
+  const card = qState.deck[i];
+  if (card.type === 'en') speak(card.text);
+  qState.flipped.push(i);
+  renderMemory();
+
+  if (qState.flipped.length === 2) {
+    const [a, b] = qState.flipped;
+    if (qState.deck[a].id === qState.deck[b].id) {
+      qState.matched.push(a, b);
+      qState.flipped = [];
+      addStars(8, 5);
+      setFeedback('✅ Пара найдена!', true);
+      renderMemory();
+      if (qState.matched.length === qState.deck.length) {
+        setTimeout(initMemory, 1100);
+      }
+    } else {
+      sfxError();
+      setTimeout(() => {
+        qState.flipped = [];
+        renderMemory();
+      }, 800);
+    }
+  }
+}
+
+function initSuperExam() {
+  qState = { pool: shuffle(ALL_WORDS), idx: 0 };
+  renderSuperExam();
+}
+function renderSuperExam() {
+  const item = qState.pool[qState.idx % qState.pool.length];
+  speak(item.en);
+  const sounds = ['[aɪ]', '[ɪ]', '[əʊ]', '[ɒ]'];
+
+  document.getElementById('gameBody').innerHTML = `
+    <div style="text-align:center; font-weight:700; color:#E65100;">
+      Выбери правильную транскрипцию гласного звука для слова:
+    </div>
+    <div class="word-card">
+      <span>${item.en}</span>
+      <button class="speak-btn" onclick="speak('${item.en}')">🔊</button>
+    </div>
+    <div class="options-grid">
+      ${sounds.map(s => `<button class="opt-btn" style="font-size:1.45rem;" onclick="checkExam('${s}', '${item.sound}', '${item.en}', this)">${s}</button>`).join('')}
+    </div>
+  `;
+}
+function checkExam(chosen, right, word, btn) {
+  if (chosen === right) {
+    btn.classList.add('correct');
+    addStars(9, 5);
+    setFeedback(`🏆 Блестяще! Слово "${word}" читается со звуком ${right}`, true);
+    qState.idx++;
+    setTimeout(renderSuperExam, 850);
+  } else {
+    btn.classList.add('wrong');
+    sfxError();
+    setFeedback('❌ Не совсем так. Загляни в шпаргалку или послушай слово!', false);
+  }
+}
+
+updateStarsUI();
+renderCurrentGame();
+</script>
+</body>
+</html>
